@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#103E34">
+  <meta name="color-scheme" content="light">
+  <title>Inventori · MAN 4 Sukabumi</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2316745B' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m12 3 9 4.5v9L12 21l-9-4.5v-9L12 3Z'/%3E%3Cpath d='m3 7.5 9 4.5 9-4.5M12 12v9'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/mobile.css">
+</head>
+<body>
+<div class="app-shell">
+  <header class="app-bar" id="app-bar">
+    <div class="app-bar-left">
+      <button type="button" id="app-back-btn" class="bar-icon-btn" data-action="nav-back" aria-label="Kembali" hidden>
+        <span data-icon="arrowLeft"></span>
+      </button>
+      <div class="app-bar-titles">
+        <h1 id="app-title">Inventori</h1>
+        <p id="app-subtitle">MAN 4 Sukabumi</p>
+      </div>
+    </div>
+    <div class="app-bar-right">
+      <span id="db-pill" class="offline-pill" data-action="db-status" role="button" tabindex="0" title="Status database lokal">
+        <span class="pill-dot" id="db-status-dot"></span>
+        <span id="db-status-label">Offline</span>
+      </span>
+      <button type="button" class="bar-icon-btn" data-page="export" aria-label="Ekspor dan Kirim">
+        <span data-icon="share"></span>
+      </button>
+    </div>
+  </header>
+
+  <main class="app-main" id="app-main">
+    <div id="storage-error" class="storage-error" role="alert" hidden></div>
+    <div id="page-root"></div>
+  </main>
+
+  <button type="button" id="fab" class="fab" hidden aria-label="Tambah data">
+    <span data-icon="plus"></span>
+  </button>
+
+  <nav class="bottom-nav" aria-label="Navigasi utama">
+    <button type="button" class="bnav-item active" data-page="home" aria-current="page">
+      <span class="bnav-icon" data-icon="home"></span>
+      <span class="bnav-label">Beranda</span>
+    </button>
+    <button type="button" class="bnav-item" data-page="asset">
+      <span class="bnav-icon" data-icon="layers"></span>
+      <span class="bnav-label">Aset</span>
+    </button>
+    <button type="button" class="bnav-item" data-page="goods">
+      <span class="bnav-icon" data-icon="box"></span>
+      <span class="bnav-label">Barang</span>
+    </button>
+    <button type="button" class="bnav-item" data-page="place">
+      <span class="bnav-icon" data-icon="school"></span>
+      <span class="bnav-label">Tempat</span>
+    </button>
+    <button type="button" class="bnav-item" data-page="more">
+      <span class="bnav-icon" data-icon="more"></span>
+      <span class="bnav-label">Lainnya</span>
+    </button>
+  </nav>
+</div>
+
+<dialog id="dialog" class="sheet-dialog" aria-labelledby="dialog-title">
+  <form id="editor" class="sheet-form" novalidate>
+    <div class="sheet-handle" aria-hidden="true"></div>
+    <div class="dialog-heading">
+      <h2 id="dialog-title"></h2>
+      <button class="icon-button" type="button" data-action="close" aria-label="Tutup">
+        <span data-icon="close"></span>
+      </button>
+    </div>
+    <div id="dialog-body" class="form-body"></div>
+    <p id="form-error" class="form-error" role="alert" hidden></p>
+    <div id="dialog-actions" class="dialog-actions"></div>
+  </form>
+</dialog>
+
+<input id="excel-file" type="file" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" hidden>
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="vendor/exceljs.min.js"></script>
+<script src="vendor/jspdf.umd.min.js"></script>
+<script src="vendor/jspdf.plugin.autotable.min.js"></script>
+<script src="vendor/report-fonts.js"></script>
+
+<script src="js/config.js"></script>
+<script src="js/domain.js"></script>
+<script src="js/database.js"></script>
+<script src="js/reports.js"></script>
+<script src="js/ui-views.js"></script>
+<script src="js/ui-dialogs.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

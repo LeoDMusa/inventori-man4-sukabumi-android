@@ -1,0 +1,1 @@
+-keepclassmembers class id.sch.man4sukabumi.inventori.MainActivity$AndroidBridge { *; }
